@@ -27,10 +27,10 @@ $dictionary = array(
     'Konfiguration',
 
     'Dashboard' =>
-    'Übersicht',
+    false,
 
     'Data Source to Table' =>
-    'Datenquelle als Tabelle',
+    'Data Source als Tabelle',
 
     'Delete Panel' =>
     'Abschnitt löschen',
@@ -84,7 +84,7 @@ $dictionary = array(
     'Text',
 
     'The Data Source with the name <code>%s</code> could not be found.' =>
-    'Die Datenquelle mit dem Namen <code>%s</code> konnte nicht gefunden werden.',
+    'Die Data Source mit dem Namen <code>%s</code> konnte nicht gefunden werden.',
 
     'Untitled Panel' =>
     'Abschnitt ohne Titel',
@@ -103,4 +103,28 @@ $dictionary = array(
 
     'Disable Editing' =>
     'Bearbeiten deaktivieren',
+
+    'Choose' =>
+    'Wähle aus',
+
+    'New Panel' =>
+    'Neuer Abschnitt',
+
+    'Website Name' =>
+    'Name der Website',
+
+    'PHP version' =>
+    'PHP-Version',
+
+    ' Last checked: ' =>
+    ' Zuletzt überprüft: ',
+
+    'Your PHP version is outdated. For security reasons, please go to your server management and set a newer PHP version for this host.' =>
+    'Deine PHP-Version ist veraltet. Aus Sicherheitsgründen gehe bitte in die Serververwaltung und lege für diesen Host eine neuere PHP-Version fest.',
+
+    'Please go to your server management and check if a newer PHP version is available.' =>
+    'Bitte gehe in die Serververwaltung und prüfe, ob eine neuere PHP-Version verfügbar ist.',
+
+    'You are using a non-official PHP build. Use at your own risk.' =>
+    'Du verwendest eine inoffizielle PHP-Version. Die Nutzung erfolgt auf eigene Gefahr.'
 );

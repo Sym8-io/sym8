@@ -501,6 +501,10 @@ Class Extension_Dashboard extends Extension
                     '8.5' => array(
                         'active' => '2027-12-31',
                         'security' => '2029-12-31'
+                    ),
+                    '8.6' => array(
+                        'active' => '2028-12-31',
+                        'security' => '2030-12-31'
                     )
                 );
                 $currentPhpVersion = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
@@ -514,7 +518,7 @@ Class Extension_Dashboard extends Extension
                 $lastCheck = null;
                 $sup = '';
                 if ($data !== false) {
-                    $sup = '<sup>*</sup>';
+                    $sup = '<sup aria-describedby="last-version-check">*</sup>';
                     $lastCheck = $data['creation'];
                 }
 
@@ -557,29 +561,45 @@ Class Extension_Dashboard extends Extension
                     ($needsUpdate) ? '<span class="badge badge-warning">'. $currentSymVersion . '</span>' . $sup . '<br>(<a href="https://sym8.io/releases/'.$latestSymVersion.'/">' . __('Latest is %s', array($latestSymVersion)) . '</a>)' : '<span class="badge badge-success">' . $currentSymVersion . '</span>' . $sup
                 ));
 
-                $dl->appendChild(new XMLElement('dt', __('PHP-Version')));
-                if (
-                    $today > $phpVersions[$currentPhpVersion]['security']
-                    || PHP_MAJOR_VERSION < 8
-                    || !isset($phpVersions[$currentPhpVersion])
-                ) {
-                    $dl->appendChild(new XMLElement(
-                        'dd',
-                        '<span class="badge badge-danger">' . PHP_VERSION . '</span><br />Your PHP version is outdated. For security reasons, please go to your server management and set a newer PHP version for this host.'
-                    ));
-                } elseif (
-                    $today > $phpVersions[$currentPhpVersion]['active']
-                ) {
-                    $dl->appendChild(new XMLElement(
-                        'dd',
-                        '<span class="badge badge-warning">' . PHP_VERSION . '</span><br />Please go to your server management and check if a newer PHP version is available.'
-                    ));
+                $dl->appendChild(new XMLElement('dt', __('PHP version')));
+
+                if (PHP_MAJOR_VERSION < 8) {
+                    // Unsupported PHP version
+                    $status = 'danger';
+                } elseif (!isset($phpVersions[$currentPhpVersion])) {
+                    if (version_compare($currentPhpVersion, max(array_keys($phpVersions)), '>')) {
+                        // Newer PHP version, not yet listed
+                        $status = 'experimental';
+                    } else {
+                        // Unknown or unsupported PHP version
+                        $status = 'danger';
+                    }
+                } elseif ($today > $phpVersions[$currentPhpVersion]['security']) {
+                    $status = 'danger';
+                } elseif ($today > $phpVersions[$currentPhpVersion]['active']) {
+                    $status = 'warning';
                 } else {
-                    $dl->appendChild(new XMLElement(
-                        'dd class="badge badge-success"',
-                        PHP_VERSION
-                    ));
+                    $status = 'success';
                 }
+
+                if ($status === 'danger') {
+                    $badge = '<span class="badge badge-danger">' . PHP_VERSION . '</span><br />';
+                    $msg = __("Your PHP version is outdated. For security reasons, please go to your server management and set a newer PHP version for this host.");
+                } elseif ($status === 'experimental') {
+                    $badge = '<span class="badge badge-warning">' . PHP_VERSION . '</span><br />';
+                    $msg = __("You are using a non-official PHP build. Use at your own risk.");
+                } elseif ($status === 'warning') {
+                    $badge = '<span class="badge badge-warning">' . PHP_VERSION . '</span><br />';
+                    $msg = __("Please go to your server management and check if a newer PHP version is available.");
+                } else {
+                    $badge = '<span class="badge badge-success">' . PHP_VERSION . '</span>';
+                    $msg = '';
+                }
+
+                $dl->appendChild(new XMLElement(
+                    'dd',
+                    $badge . $msg
+                ));
 
                 $container->appendChild(new XMLElement('h4', __('Configuration')));
                 $container->appendChild($dl);
@@ -606,7 +626,14 @@ Class Extension_Dashboard extends Extension
 
                 if ($lastCheck !== null) {
                     $span = new XMLElement('span');
-                    $span->appendChild(new XMLElement('small', __($sup . ' Last checked: ') . date('Y-m-d H:i', $lastCheck )));
+                    $span->appendChild(new XMLElement('small', '*' .
+                                                               __(' Last checked: ') .
+                                                               DateTimeObj::format(
+                                                                    $lastCheck,
+                                                                    DateTimeObj::getSetting('datetime_format')
+                                                               ),
+                                                      array('id' => 'last-version-check')
+                                                    ));
                     $container->appendChild($span);
                 }
 

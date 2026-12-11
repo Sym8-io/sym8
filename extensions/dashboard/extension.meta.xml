@@ -17,9 +17,17 @@
         </author>
     </authors>
     <media>
-        <item type="image" url="http://symphonyextensions.com/nickdunn/dashboard/media/dashboard.png">Example dashboard</item>
+        <item type="image" url="https://sym8.io/app/public/dashboard-2026.gif">Example panel “System overview“</item>
     </media>
     <releases>
+        <release version="2.2.5" date="2026-12-02" min="2.5.0" max="2.x.x">
+            * Improved accessibility of dashboard elements and color contrast (WCAG 2.2 AAA).
+            * Improved PHP version detection, including support for newer, unlisted PHP versions.
+            * Added PHP 8.6 lifecycle data.
+            * Added information about the last Sym8 version check, respecting Symphony's date and time configuration.
+            * Updated German translations.
+            * Updated README with a new System Overview screenshot and PHP lifecycle data.
+        </release>
         <release version="2.2.4" date="2026-04-22" min="2.5.0" max="2.x.x">
             * Fix for undefined variable $xml
             * Added validation of XML

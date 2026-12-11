@@ -35,11 +35,11 @@
 </xsl:template>
 
 <xsl:template match="item" mode="full">
-  <h5>
+  <h4>
     <a href="{link}">
       <xsl:value-of select="title"/>
     </a>
-  </h5>
+  </h4>
   <p class="date">
     <xsl:value-of select="pubDate"/>
   </p>
