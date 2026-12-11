@@ -2,13 +2,13 @@
 <extension id="profiledevkit" status="released" xmlns="http://getsymphony.com/schemas/extension/1.0">
     <name>Profile Devkit</name>
     <description>Profile Devkit lets you profile the current page by adding `?profile` to the URL.</description>
-    <repo type="github">https://github.com/sym8-io/sym8</repo>
+    <repo type="github">https://github.com/sym8-io/profiledevkit</repo>
     <types>
         <type>Workflow</type>
     </types>
     <authors>
         <author>
-            <name github="sym8-io" symphony="symphonycms">Sym8</name>
+            <name github="sym8-io">Sym8</name>
             <website>https://sym8.io</website>
         </author>
         <author>
@@ -17,6 +17,10 @@
         </author>
     </authors>
     <releases>
+        <release version="1.5.4" date="2026-12-03" min="2.4" max="2.x.x">
+            - Removed language files. This is a developer tool.
+            - Update license
+        </release>
         <release version="1.5.3" date="2025-05-17" min="2.4" max="2.x.x">
             - Beautify code
         </release>
