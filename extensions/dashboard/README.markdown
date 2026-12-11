@@ -2,7 +2,7 @@
 
 # Dashboard
 
-![Screenshot of the system overview](https://sym8.io/app/public/dashboard.gif)
+![Screenshot of the system overview](https://sym8.io/app/public/dashboard-2026.gif)
 
 ## Purpose
 To provide a Dashboard summary screen for users. Dashboard "panels" can contain any information. This extension provides the framework for building a Dashboard, and provides four basic panel types. Other extensions can provide their own panel types.
@@ -37,10 +37,10 @@ There are five core panel types:
 
 - The “Sym8 version“ and “Sym8 releases“ are compared daily with the public API of Sym8.
 - The PHP version used on the server is compared with the [supported versions of PHP](https://www.php.net/supported-versions.php) and marked according to a traffic light system:
-  - 🔴 PHP 8.0 – ❌ End of life (no updates)
-  - 🟡 PHP 8.1 / 8.2 – ⚠️ Security fixes only
-  - 🟢 PHP 8.3 / 8.4 – ✅ Active support
-  - as of September 2025
+  - 🔴 PHP 8.0 / 8.1 – ❌ End of life (no updates)
+  - 🟡 PHP 8.2 / 8.3 – ⚠️ Security fixes only
+  - 🟢 PHP 8.4 / 8.5 / 8.6 – ✅ Active support
+  - as of December 2026
 
 ## Extensions that provide panels
 

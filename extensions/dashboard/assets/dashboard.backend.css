@@ -1,34 +1,44 @@
+/*
+ * Badge colors have been tested and meet WCAG 2.2 Level AAA
+ * contrast ratio requirements.
+ */
+
 #nav .dashboard ul {
   display: none;
 }
 
 #dashboard .panel .badge,
 #dashboard .secondary .panel .badge {
-  display: inline-block;
-  padding: 0.25em 1em 0.2em;
-  font-weight: 700;
-  text-align: center;
+  border: 2px solid transparent;
   border-radius: 3rem;
+  display: inline-block;
+  font-weight: 700;
   margin-bottom: 0.35em;
+  padding: 0.25em 1em 0.2em;
+  text-align: center;
   width: max-content;
 }
 
-.badge-success {
-  color: #fff;
-  background-color: #28a745;
+#dashboard .panel .badge.badge-success {
+  background-color: #cbfce1;
+  border-color: #029764;
+  color: #033823;
 }
 
-.badge-warning {
-  color: #fff;
-  background-color: #ffc107;
+#dashboard .panel .badge.badge-warning {
+  background-color: #fdf1b4;
+  border-color: #ad9f00;
+  color: #363100;
 }
 
-.badge-danger {
-  color: #fff;
-  background-color: #dc3545;
+#dashboard .panel .badge.badge-danger {
+  background-color: #f8dcd6;
+  border-color: #c52f21;
+  color: #5c160d;
 }
 
-.badge-info {
-  color: #fff;
-  background-color: #007bff;
+#dashboard .panel .badge.badge-info {
+  background-color: #d1e5fb;
+  border-color: #018cd4;
+  color: #033452;
 }

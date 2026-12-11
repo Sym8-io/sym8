@@ -47,7 +47,7 @@ Class contentExtensionDashboardIndex extends AdministrationPage
 
         if ($author->isDeveloper()) {
             $panel_types_options = array(
-                array('', FALSE, __('New Panel'))
+                array(null, true, __('New Panel'), null, null, array('disabled' => 'disabled'))
             );
 
             natsort($panel_types);
@@ -56,7 +56,7 @@ Class contentExtensionDashboardIndex extends AdministrationPage
             }
 
             $actions = array();
-            $actions[] = Widget::Select('panel-type', $panel_types_options);
+            $actions[] = Widget::Select('panel-type', $panel_types_options, array('aria-label' => __('New Panel')));
             $actions[] = Widget::Anchor(
                 __('Enable Editing'),
                 '#',

@@ -205,11 +205,11 @@ select.hide {
 
 /* PANEL: RSS Feed Reader */
 
-.rss_reader h5 {
+.rss_reader h4 {
   margin: 10px 0 0 0;
 }
 
-.rss_reader h5:first-child {
+.rss_reader h4:first-child {
   margin-top: 0;
 }
 
@@ -218,7 +218,7 @@ select.hide {
 }
 
 .rss_reader p.date {
-  color: #aaa;
+  color: #555;
   margin: -1px 0 0 0;
 }
 
@@ -228,7 +228,7 @@ select.hide {
 }
 
 .rss_reader ul span.date {
-  color: #aaa;
+  color: #555;
   margin: 0 0 0 5px;
 }
 
