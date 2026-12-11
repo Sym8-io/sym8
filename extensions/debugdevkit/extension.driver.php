@@ -8,6 +8,12 @@ class Extension_DebugDevKit extends Extension
 
     public static $active = false;
 
+    public function update($prevousVersion = false) {
+       if (version_compare($prevousVersion, '1.3.6', '<')) {
+            General::deleteDirectory(EXTENSIONS . '/debugdevkit/lang');
+        }
+    }
+
     public function getSubscribedDelegates()
     {
         return array(
