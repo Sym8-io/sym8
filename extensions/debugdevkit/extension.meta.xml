@@ -2,7 +2,7 @@
 <extension id="debugdevkit" status="released" xmlns="http://getsymphony.com/schemas/extension/1.0">
     <name>Debug Devkit</name>
     <description>The Debug Devkit allows a developer to preview the XML of a Frontend page. It also includes the page parameters, included XSL templates and provides a navigation for other Devkit extensions (such as the Profile Devkit)</description>
-    <repo type="github">https://github.com/sym8-io/sym8</repo>
+    <repo type="github">https://github.com/sym8-io/debugdevkit</repo>
     <types>
         <type>Workflow</type>
     </types>
@@ -17,6 +17,10 @@
         </author>
     </authors>
     <releases>
+        <release version="1.3.6" date="2026-12-03" min="2.4" max="2.x.x">
+            - Removed language files. This is a developer tool.
+            - Update license
+        </release>
         <release version="1.3.5" date="2025-05-17" min="2.4" max="2.x.x">
             - Beautify code
         </release>
