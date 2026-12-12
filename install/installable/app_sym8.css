@@ -1,7 +1,55 @@
+/*
+ * Project-specific CSS only.
+ * Base styles and normalization are provided by Pico CSS
+ * or another CSS framework.
+ */
+
+:root {
+  /* Variables goes here */
+}
+
+body {
+  font-family: sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* Visually hidden content */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+:dir(rtl) .visually-hidden {
+  clip-path: inset(50%);
+}
+
 main {
-    min-height: 70vH;
+  min-height: 70vH;
+}
+
+.note {
+  background-color: var(--pico-muted-border-color);
+  border-inline-start: calc(var(--pico-spacing) / 2) solid var(--pico-secondary-border);
+  border-radius: var(--pico-border-radius);
+  padding: var(--pico-spacing);
 }
 
 footer {
-    font-size: smaller;
+  font-size: smaller;
+}
+
+.footer-license {
+  font-size: .875em;
+  text-align: center;
 }
