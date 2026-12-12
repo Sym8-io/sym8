@@ -738,6 +738,9 @@ class Installer extends Administration
                                 INSTALL . '/installable/pages_403.xsl'         => PAGES . '/403.xsl',
                                 INSTALL . '/installable/pages_404.xsl'         => PAGES . '/404.xsl',
                                 INSTALL . '/installable/utilities_master.xsl'  => UTILITIES . '/master.xsl',
+                                INSTALL . '/installable/utilities_date-operations.xsl'  => UTILITIES . '/utility.date-operations.xsl',
+                                INSTALL . '/installable/utilities_date-time.xsl'  => UTILITIES . '/utility.date-time.xsl',
+                                INSTALL . '/installable/utilities_pagination.xsl'  => UTILITIES . '/utility.pagination.xsl',
                                 INSTALL . '/installable/utilities_40x.xsl'     => UTILITIES . '/40x.xsl'
                             );
 
