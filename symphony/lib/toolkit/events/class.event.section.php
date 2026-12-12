@@ -242,7 +242,7 @@ abstract class SectionEvent extends Event
         $entry_id = $position = $fields = null;
         $post = General::getPostData();
         $success = true;
-        if (!is_array($post['fields'])) {
+        if (!isset($post['fields']) || !is_array($post['fields'])) {
             $post['fields'] = array();
         }
 
@@ -395,9 +395,15 @@ abstract class SectionEvent extends Event
             ));
 
             if (isset($entry_id)) {
-                $result->appendChild(new XMLElement('message', __('Entry edited successfully.'), array(
-                    'message-id' => EventMessages::ENTRY_EDITED_SUCCESS
-                )));
+                if (empty($fields)) {
+                    $result->appendChild(new XMLElement('message', __('No changes were made.'), array(
+                        'message-id' => EventMessages::ENTRY_EDITED_SUCCESS
+                    )));
+                } else {
+                    $result->appendChild(new XMLElement('message', __('Entry edited successfully.'), array(
+                        'message-id' => EventMessages::ENTRY_EDITED_SUCCESS
+                    )));
+                }
             } else {
                 $result->appendChild(new XMLElement('message', __('Entry created successfully.'), array(
                     'message-id' => EventMessages::ENTRY_CREATED_SUCCESS
