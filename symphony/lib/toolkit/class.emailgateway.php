@@ -330,8 +330,6 @@ abstract class EmailGateway
             // treat the param as string (old format)
             $file = array(
                 'file' => $file,
-                'filename' => null,
-                'charset' => null,
             );
 
             // is array, but not the right key
@@ -341,9 +339,15 @@ abstract class EmailGateway
             $file = array(
                 'file' => $file[$keys[0]],
                 'filename' => is_numeric($keys[0]) ? null : $keys[0],
-                'charset' => null,
             );
         }
+
+        // Set default values for optional parameters
+        $file += array(
+            'filename' => null,
+            'charset' => null,
+            'mime-type' => null,
+        );
 
         // push properly formatted file entry
         $this->_attachments[] = $file;
@@ -605,6 +609,7 @@ abstract class EmailGateway
 
         foreach ($this->_attachments as $key => $file) {
             $tmp_file = false;
+            $file_content = false;
 
             // If the attachment is a URL, download the file to a temporary location.
             // This prevents downloading the file twice - once for info, once for data.
@@ -625,7 +630,9 @@ abstract class EmailGateway
                     $file['filename'] = basename($original_filename);
                 }
             } else {
-                $file_content = @file_get_contents($file['file']);
+                if (is_file($file['file'])) {
+                    $file_content = @file_get_contents($file['file']);
+                }
             }
 
             if ($file_content !== false && !empty($file_content)) {
@@ -712,11 +719,11 @@ abstract class EmailGateway
         $description = array(
             'multipart/mixed' => array(
                 'Content-Type' => 'multipart/mixed; boundary="'
-                                  .$this->getBoundary('multipart/mixed').'"',
+                .$this->getBoundary('multipart/mixed').'"',
             ),
             'multipart/alternative' => array(
                 'Content-Type' => 'multipart/alternative; boundary="'
-                                  .$this->getBoundary('multipart/alternative').'"',
+                .$this->getBoundary('multipart/alternative').'"',
             ),
             'text/plain' => array(
                 'Content-Type'              => 'text/plain; charset=UTF-8',
