@@ -358,6 +358,8 @@ class EmailTemplate extends XSLTPage
             if (!empty($atts_config_eval)) {
                 $atts = explode(',', $atts_config_eval);
                 foreach ($atts as $att) {
+                    // Remove leading and trailing whitespace from attachment paths
+                    $att = trim($att);
                     if (filter_var($att, FILTER_VALIDATE_URL)) {
                         $attachments[] = $att;
                     } else {

@@ -205,6 +205,7 @@ class extension_email_template_manager extends Extension
                         #    throw new EmailTemplateException(__('Email address invalid:') . ' ' . $emailaddr);
                         #}
                         $email->recipients = array($name => $emailaddr);
+
                         $email->send();
                         $sent++;
                     } catch (EmailTemplateException $e) {

@@ -279,7 +279,10 @@ class EmailTemplateManager
         if ($dir = ($new) ? EMAILTEMPLATES . '/' . $handle : dirname(self::find($handle))) {
             if (is_dir($dir) && is_writeable($dir)) {
                 if ((is_writeable($dir . '/' . self::getFileNameFromHandle($handle))) || !file_exists($dir . '/' . self::getFileNameFromHandle($handle))) {
-                    file_put_contents($dir . '/' . self::getFileNameFromHandle($handle), $contents);
+                    #file_put_contents($dir . '/' . self::getFileNameFromHandle($handle), $contents);
+                    // General::writeFile() clears the PHP stat cache and
+                    // invalidates the OPcache entry for written PHP files
+                    General::writeFile($dir . '/' . self::getFileNameFromHandle($handle), $contents);
 
                     return true;
                 } else {
