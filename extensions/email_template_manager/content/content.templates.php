@@ -270,7 +270,7 @@ class contentExtensionemail_template_managertemplates extends ExtensionPage
             $this->_context[2] = null;
         }
         $fields = new XMLElement('fields');
-        if ( array_key_exists('fields', $_POST) ) {
+        if (array_key_exists('fields', $_POST)) {
             General::array_to_xml($fields, (array) $_POST['fields']);
             $this->_XML->appendChild($fields);
         }
